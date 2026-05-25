@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom'
 import { useEffect, useState } from 'react'
 
 const NAV = [
+  { label: 'Home', to: '/' },
   { label: 'About', to: '/about' },
   { label: 'Platform', to: '/platform' },
   { label: 'Learning', to: '/learning' },
@@ -42,6 +43,7 @@ export default function Nav() {
             <NavLink
               key={label}
               to={to}
+              end={to === '/'}
               className={({ isActive }) =>
                 `text-sm font-medium transition-colors px-3 py-2 rounded-full ${
                   isActive ? 'text-brand' : 'text-ink-mid hover:text-brand'
